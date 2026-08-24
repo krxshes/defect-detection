@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+anomaly_detection/
+bottle/
+hazelnut/
+metal_nut/
+*.png
+*.ipynb
+.git/
+.github/
+.pytest_cache/
+*.keras
+*.h5
+lightning_logs/
+!models/.gitkeep
