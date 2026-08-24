@@ -27,7 +27,7 @@ jobs:
         run: flake8 app/ --max-line-length=100 --extend-ignore=E203
 
       - name: Run tests
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
 
   build-image:
     needs: lint-and-test
