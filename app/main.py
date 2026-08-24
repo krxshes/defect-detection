@@ -49,7 +49,7 @@ DEFAULT_THRESHOLDS = {
 
 app = FastAPI(
     title="Industrial Defect Detection API",
-    description="Autoencoder-based anomaly detection for MVTec AD categories (bottle, hazelnut, metal_nut).",
+    description="Autoencoder-based anomaly detection for MVTec AD categories.",
     version="1.0.0",
 )
 
