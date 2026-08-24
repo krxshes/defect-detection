@@ -59,8 +59,10 @@ _models = {}  # lazy-loaded cache, keyed by category
 def get_model(category: str):
     """Lazy-load and cache the autoencoder for a given category."""
     if category not in CATEGORIES:
-        raise HTTPException(status_code=400, detail=f"Unknown category '{category}'. Choose from {CATEGORIES}.")
-
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unknown category '{category}'. Choose from {CATEGORIES}.",
+        )
     if category not in _models:
         model_path = os.path.join(MODELS_DIR, f"autoencoder_{category}_best.keras")
         if not os.path.exists(model_path):
@@ -73,7 +75,8 @@ def get_model(category: str):
 
 
 def preprocess(image_bytes: bytes) -> np.ndarray:
-    img = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize(IMG_SIZE)
+    img = Image.open(io.BytesIO(image_bytes))
+    img = img.convert("RGB").resize(IMG_SIZE)
     arr = np.asarray(img, dtype=np.float32) / 255.0
     return arr
 
